@@ -1,0 +1,56 @@
+{
+  "name": "openclaw-channel-msn",
+  "version": "0.1.0",
+  "description": "OpenClaw channel plugin for MSN Messenger / Windows Live Messenger via the Escargot revival service (MSNP over TCP).",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "openclaw-channel",
+    "msn",
+    "msn-messenger",
+    "windows-live-messenger",
+    "msnp",
+    "escargot",
+    "messaging"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/timothechauvet/openclaw-channel-msn.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.3.24",
+      "minGatewayVersion": "2026.3.24"
+    }
+  },
+  "peerDependencies": {
+    "openclaw": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "license": "MIT"
+}

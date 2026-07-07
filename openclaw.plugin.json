@@ -1,0 +1,79 @@
+{
+  "id": "msn",
+  "name": "MSN Messenger (Escargot)",
+  "description": "OpenClaw channel plugin that puts an agent on the Escargot MSN Messenger revival network. Any MSN Messenger / Windows Live Messenger client connected to Escargot can chat with it.",
+  "version": "0.1.0",
+  "channels": [
+    "msn"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {}
+  },
+  "channelConfigs": {
+    "msn": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable or disable the MSN channel"
+          },
+          "email": {
+            "type": "string",
+            "description": "Escargot account login, e.g. mybot@escargot.chat"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password for the Escargot account"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Friendly name shown to MSN contacts. Defaults to the agent name"
+          },
+          "server": {
+            "type": "string",
+            "default": "msnmsgr.escargot.chat",
+            "description": "MSN notification/dispatch server host"
+          },
+          "port": {
+            "type": "number",
+            "default": 1863,
+            "description": "MSN notification server port"
+          },
+          "nexusUrl": {
+            "type": "string",
+            "default": "https://msnmsgr.escargot.chat/login",
+            "description": "Passport 1.4 (TWN) token login URL"
+          },
+          "autoRegister": {
+            "type": "boolean",
+            "default": false,
+            "description": "Best-effort: try to create the Escargot account from email+password on first start. Escargot's signup uses a Cloudflare Turnstile captcha, so this can fail; register at https://account.escargot.chat/register/ if it does"
+          },
+          "registerEmail": {
+            "type": "string",
+            "description": "Contact email used when auto-registering the account (activation/recovery). Defaults to <login>"
+          },
+          "allowFrom": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of allowed MSN accounts (email addresses) that can talk to the bot. If not set, everyone is allowed"
+          },
+          "autoAcceptContacts": {
+            "type": "boolean",
+            "default": true,
+            "description": "Automatically allow people who add the bot to their contact list"
+          }
+        }
+      },
+      "label": "MSN Messenger",
+      "description": "Bridge MSN Messenger / Windows Live Messenger (Escargot) to OpenClaw agents"
+    }
+  }
+}
